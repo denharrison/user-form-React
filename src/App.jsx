@@ -1,35 +1,103 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from "react";
+import {
+  Container,
+  Paper,
+  Typography,
+  TextField,
+  Button,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  FormControlLabel,
+  Checkbox,
+  Box,
+} from "@mui/material";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+class App extends React.Component {
 
+
+  render () {
+    
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Box className="gatsby-bg">
+        <Container maxWidth="sm" sx={{ py: 8 }}>
+          <Paper className="gatsby-paper" elevation={0}>
+            <Typography variant="h3" className="gatsby-title">
+              РЕГИСТРАЦИЯ
+            </Typography>
+            <Box
+              component="form"
+              noValidate
+              sx={{ display: "flex", flexDirection: "column", gap: 3 }}
+            >
+              <TextField
+                label="Имя пользователя"
+                variant="standard"
+                className="gatsby-input"
+                fullWidth
+              />
+
+              <TextField
+                label="Email"
+                variant="standard"
+                className="gatsby-input"
+                fullWidth
+              />
+
+              <FormControl
+                fullWidth
+                variant="standard"
+                className="gatsby-input"
+              >
+                <InputLabel>Страна</InputLabel>
+                <Select value="">
+                  <MenuItem value="">
+                    <em>Выберите страну</em>
+                  </MenuItem>
+                  {/* Здесь будет итерация по странам из state */}
+                </Select>
+              </FormControl>
+
+              <FormControl
+                fullWidth
+                variant="standard"
+                className="gatsby-input"
+              >
+                <InputLabel>Город</InputLabel>
+                <Select value="">
+                  <MenuItem value="">
+                    <em>Сначала выберите страну</em>
+                  </MenuItem>
+                </Select>
+              </FormControl>
+
+              <Box>
+                <FormControlLabel
+                  control={<Checkbox className="gatsby-checkbox" />}
+                  label="Добавить телефон"
+                />
+                <TextField
+                  label="Телефон"
+                  variant="standard"
+                  className="gatsby-input"
+                  fullWidth
+                  sx={{ mt: 1 }}
+                />
+              </Box>
+
+              <Button variant="contained" className="gatsby-button" fullWidth>
+                ОТПРАВИТЬ
+              </Button>
+            </Box>
+          </Paper>
+        </Container>
+      </Box>
     </>
-  )
+  );
+}
 }
 
-export default App
+export default App;
