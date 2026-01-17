@@ -1,42 +1,110 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* 1. ГЛОБАЛЬНЫЙ СБРОС — убирает те самые белые линии по краям */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0c1014; /* Глубокий черный */
+  overflow-x: hidden;
+}
+
+/* 2. ФОН С ГЕОМЕТРИЧЕСКИМ ПАТТЕРНОМ */
+.gatsby-bg {
+  background-color: #0c1014;
+  /* Паттерн в стиле Ар-деко (ромбы) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%231a222c' fill-opacity='0.5'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* 3. КАРТОЧКА ФОРМЫ (ГЛАВНЫЙ АКЦЕНТ) */
+.gatsby-paper {
+  background: #161b22 !important; /* Цвет вороненой стали */
+  border: 2px solid #c5a059 !important; /* Тонкая золотая рамка */
+  outline: 4px double #c5a059 !important; /* Вторая декоративная рамка */
+  outline-offset: -15px; /* Сдвиг рамки внутрь */
+  padding: 60px 50px !important;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+  border-radius: 0 !important; /* В 20-х годах предпочитали острые углы */
+}
+
+/* 4. ЗАГОЛОВОК (НУЖЕН ШРИФТ PLAYFAIR DISPLAY) */
+.gatsby-title {
+  font-family: 'Playfair Display', serif !important;
+  color: #c5a059;
   text-align: center;
+  letter-spacing: 10px !important; /* Широкий интервал между буквами */
+  text-transform: uppercase;
+  margin-bottom: 50px !important;
+  font-weight: 700 !important;
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* 5. СТИЛИЗАЦИЯ ПОЛЕЙ ВВОДА (MUI TextField & Select) */
+/* Цвет текста внутри полей */
+.gatsby-input input, 
+.gatsby-input .MuiSelect-select {
+  color: #e1d5b9 !important; /* Цвет состаренной бумаги */
+  font-family: 'Roboto', sans-serif;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Цвет названия поля (Label) */
+.gatsby-input label {
+  color: #8e7341 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Цвет линии под инпутом (состояние покоя) */
+.gatsby-input .MuiInput-underline:before {
+  border-bottom-color: rgba(197, 160, 89, 0.3) !important;
 }
 
-.card {
-  padding: 2em;
+/* Цвет линии под инпутом (при клике) */
+.gatsby-input .MuiInput-underline:after {
+  border-bottom-color: #c5a059 !important;
 }
 
-.read-the-docs {
-  color: #888;
+/* Цвет иконки выпадающего списка */
+.gatsby-input .MuiSvgIcon-root {
+  color: #c5a059 !important;
+}
+
+/* 6. ЗОЛОТАЯ КНОПКА */
+.gatsby-button {
+  margin-top: 30px !important;
+  background: linear-gradient(135deg, #c5a059 0%, #8e7341 100%) !important;
+  color: #000 !important; /* Черный текст на золоте */
+  font-weight: 900 !important;
+  letter-spacing: 4px !important;
+  padding: 15px !important;
+  border-radius: 0 !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid #c5a059 !important;
+}
+
+.gatsby-button:hover {
+  background: #e1d5b9 !important; /* Светлое золото при наведении */
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.6) !important;
+  transform: translateY(-2px);
+}
+
+/* 7. ЧЕКБОКС */
+.gatsby-checkbox {
+  color: #8e7341 !important;
+}
+
+.gatsby-checkbox.Mui-checked {
+  color: #c5a059 !important;
+}
+
+.MuiFormControlLabel-label {
+  color: #e1d5b9 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 1px;
 }
